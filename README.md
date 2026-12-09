@@ -44,7 +44,6 @@ See [the product plan](PRODUCT_PLAN.md) for the release sequence and acceptance 
 
 2. **Personal-best comparison.** Show a game's previous best and last five practice scores on its results screen. Acceptance: the first run establishes a baseline and daily runs stay separate from practice.
 3. **Circuit builder.** Choose three games and save a named rotation. Acceptance: the rotation survives a reload and each game contributes three questions.
-5. **Portable scorebook.** Export versioned JSON and validate imports. Acceptance: a round trip restores every run and importing the same export twice adds no duplicates.
 
 ## Release check
 
@@ -61,3 +60,7 @@ On first launch, choose Memory, Math or Focus and a daily session length of 3, 5
 Starting scores are the number correct in each activity. The 30-day box rotates the selected focus, the recommended practice game, and a rotating arcade game. A completed training session earns one day of progress. Missed calendar days do not reset it. The daily circuit and all nine practice games remain available independently. You can skip the opening round and return from the home screen; an unfinished baseline resumes at the first unanswered trial. Profile and plan data use the local browser key `nogginbox-profile-v1`.
 
 Stamp Chain and Pocket Press save each move. Use **Guide first move** to place a working first piece, **Undo** to revise the draft, and **Check** to lock in the completed layout.
+
+## My record
+
+Compare correct answers and round counts for the last seven local calendar dates with the preceding seven. Open **Practice settings** to change your focus or daily session length. **Transfer scorebook** exports completed rounds as versioned JSON. Import merges scores, preserves repeated legacy rounds, and rejects invalid files before saving. Preferences, opening scores, training-day credit and unfinished rounds stay on the original device.

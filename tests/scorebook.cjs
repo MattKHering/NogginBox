@@ -1,0 +1,23 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+const context=vm.createContext({document:{querySelector:()=>({})},localStorage:{getItem:()=>null},assert});
+vm.runInContext(html.split('<script>')[1].split('</script>')[0].replace(/;launch\(\);/,';'),context);
+vm.runInContext(`
+const row={day:'2026-12-09',name:'Relay Trace',score:4,total:5};
+const named={...row,token:'round-1',games:[{id:1,total:5,correct:4}]};
+const book=rounds=>({format:'nogginbox-scorebook',version:1,rounds});
+const merged=mergeScorebook([row],book([row,row,named]));
+assert.equal(merged.length,3);
+assert.equal(JSON.stringify(mergeScorebook(merged,book(merged))),JSON.stringify(merged));
+assert.throws(()=>mergeScorebook(merged,book([{...named,score:2}])));
+assert.throws(()=>mergeScorebook(merged,book([{...row,day:'2026-02-31'}])));
+assert.throws(()=>mergeScorebook(merged,{version:2}));
+assert.equal(merged.length,3);
+const periods=weekStats(['2026-11-25','2026-11-26','2026-12-02','2026-12-03','2026-12-09','2026-12-10'].map(day=>({...row,day})),'2026-12-09');
+assert.equal(periods[0].rounds,2);
+assert.equal(periods[1].total,10);
+assert.equal(periods[0].score,8);
+assert(preferenceFields().includes('Daily session'));
+`,context);
+console.log('Passed weekly boundaries, legacy round-trip, duplicate import, conflict and malformed backup checks.');

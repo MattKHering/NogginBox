@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173c35"><title>Nogginbox · Puzzle arcade</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f2e8;color:#173c35;font:16px/1.5 system-ui,sans-serif}main,header{width:min(900px,92%);margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid #b9b9a7;gap:12px}header strong{font: bold clamp(19px,4vw,27px) Georgia}.brand{display:flex;align-items:center;gap:10px}.mark{background:#173c35;color:#f7be84;padding:3px 8px;border-radius:6px;font-weight:bold}button{font:inherit;color:inherit;cursor:pointer;background:#fffdf5;border:1px solid #9caa99;border-radius:9px;padding:10px 15px;min-height:44px}button:focus-visible{outline:3px solid #bd571f;outline-offset:3px}button:hover{border-color:#275b4c}main{padding:28px 0 60px}.hero{background:#173c35;color:#fff9e7;position:relative;overflow:hidden;border-radius:18px;padding:clamp(24px,5vw,48px);isolation:isolate}.hero:after{content:"";position:absolute;z-index:-1;right:-110px;bottom:-165px;width:360px;height:360px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 13px,#81ac8b60 14px 15px,transparent 16px 24px)}h1,h2,h3{font-family:Georgia,serif;line-height:1.13;margin:0}h1{font-size:clamp(38px,7vw,70px);letter-spacing:-.05em}h2{font-size:30px;margin:28px 0 16px}h3{font-size:22px}.eyebrow,small{font: bold 12px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}.hero .eyebrow{color:#edbc89;margin-bottom:12px}.hero p{max-width:480px}.primary{background:#f4bf89;color:#24392d;border-color:transparent;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,236px),1fr));gap:12px}.card{text-align:left;border-color:#c5c8b8;padding:20px;display:grid;gap:10px}.card p{margin:0;font-size:14px}.symbol{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:#deead8;color:#285441;font:bold 24px Georgia}.card:nth-child(3n+2) .symbol{background:#f3dec7;color:#834520}.card:nth-child(3n) .symbol{background:#dce6ec;color:#36546b}.panel{max-width:600px;margin:12px auto;background:#fffdf6;border:1px solid #c4c9b7;border-radius:18px;padding:clamp(20px,5vw,40px)}.panel h1{font-size:38px}.prompt{font: bold clamp(25px,5.8vw,42px)/1.4 Georgia;margin:22px 0;overflow-wrap:anywhere}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choices button{font-size:21px;font-weight:650}.line{display:flex;justify-content:space-between;align-items:center;gap:12px}.correct{background:#def0d7}.wrong{background:#f3ded2}button:disabled{opacity:1;cursor:default}.bar{height:5px;background:#dae0d3;margin:16px 0}.bar i{display:block;height:100%;background:#af602f}.log{border-bottom:1px solid #d3d7c9;padding:12px 0}.feedback{margin-top:16px}.feedback:empty{display:none}@media(max-width:480px){header{padding:14px 0}.grid{grid-template-columns:1fr 1fr;gap:8px}.card{padding:14px}.card h3{font-size:19px}.brand{gap:6px}.hero:after{right:-185px}main{padding-top:16px}}
-body{background:#f4efe3}.intro{background:#193d38;color:#fff8e9;border-radius:22px;padding:clamp(24px,6vw,60px);max-width:680px;margin:auto}.intro h1{font-size:clamp(36px,7vw,64px);margin:10px 0}.intro small{color:#f4c493}.intro p{max-width:46ch;color:#e1e9db}.intro button,.pick{color:#143b34}.intro .primary{margin-top:14px}.intro fieldset{border:0;padding:0;margin:20px 0}.intro legend{font-weight:700;margin-bottom:8px}.pick{display:inline-flex;gap:6px;align-items:center;padding:10px 12px;margin:0 5px 6px 0;background:#f4efdf;border-radius:7px;cursor:pointer}.pick:has(:checked){background:#f5bd83}.stamp-art{display:flex;gap:10px;padding:24px 0}.stamp-art span,.seal{display:grid;place-items:center;background:#e8aa76;color:#193d38;border:5px double #193d38;border-radius:14px;width:clamp(65px,18vw,100px);aspect-ratio:1;font:bold 42px Georgia}.stamp-art span:nth-child(2){background:#c9dfb4;transform:rotate(-6deg)}.stamp-art span:last-child{background:#9ecfc8}.seal{margin:24px 0}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,290px);margin:18px 0}.tiles>*{display:grid;place-items:center;aspect-ratio:1;border-radius:10px;font: bold 25px monospace;background:#f2edd9;color:#1c4640}.tiles .ink{background:#f1b17b;color:#263f33}.intro button:disabled{opacity:.65}.intro button:focus-visible,.pick:focus-within{outline:3px solid #92d9ff}.ticket{display:flex;align-items:center;gap:14px;background:#f0e6cb;color:#173c35;padding:18px;border-radius:10px;width:fit-content;margin:20px 0}.ticket b{font: bold 32px Georgia}.intro input[type=text]{display:block;width:min(100%,220px);font:22px monospace;padding:10px;border-radius:8px;border:1px solid #8a9c8c}.plan{border-bottom:1px solid #bcc4b8;padding:24px 0}.plan h2{margin:5px 0;font-size:26px}progress{accent-color:#456c46;width:min(320px,100%)}.intro .log{border-color:#618176}</style></head><body><header><div class="brand"><span class="mark" aria-hidden="true">ϟ</span><strong>Nogginbox</strong></div><button id="nav">My record</button></header><main id="app" tabindex="-1"></main>
+body{background:#f4efe3}.intro{background:#193d38;color:#fff8e9;border-radius:22px;padding:clamp(24px,6vw,60px);max-width:680px;margin:auto}.intro h1{font-size:clamp(36px,7vw,64px);margin:10px 0}.intro small{color:#f4c493}.intro p{max-width:46ch;color:#e1e9db}.intro button,.pick{color:#143b34}.intro .primary{margin-top:14px}.intro fieldset{border:0;padding:0;margin:20px 0}.intro legend{font-weight:700;margin-bottom:8px}.pick{display:inline-flex;gap:6px;align-items:center;padding:10px 12px;margin:0 5px 6px 0;background:#f4efdf;border-radius:7px;cursor:pointer}.pick:has(:checked){background:#f5bd83}.stamp-art{display:flex;gap:10px;padding:24px 0}.stamp-art span,.seal{display:grid;place-items:center;background:#e8aa76;color:#193d38;border:5px double #193d38;border-radius:14px;width:clamp(65px,18vw,100px);aspect-ratio:1;font:bold 42px Georgia}.stamp-art span:nth-child(2){background:#c9dfb4;transform:rotate(-6deg)}.stamp-art span:last-child{background:#9ecfc8}.seal{margin:24px 0}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,290px);margin:18px 0}.tiles>*{display:grid;place-items:center;aspect-ratio:1;border-radius:10px;font: bold 25px monospace;background:#f2edd9;color:#1c4640}.tiles .ink{background:#f1b17b;color:#263f33}.intro button:disabled{opacity:.65}.intro button:focus-visible,.pick:focus-within{outline:3px solid #92d9ff}.ticket{display:flex;align-items:center;gap:14px;background:#f0e6cb;color:#173c35;padding:18px;border-radius:10px;width:fit-content;margin:20px 0}.ticket b{font: bold 32px Georgia}.intro input[type=text]{display:block;width:min(100%,220px);font:22px monospace;padding:10px;border-radius:8px;border:1px solid #8a9c8c}.plan{border-bottom:1px solid #bcc4b8;padding:24px 0}.plan h2{margin:5px 0;font-size:26px}progress{accent-color:#456c46;width:min(320px,100%)}.intro .log{border-color:#618176}.suggestion{background:#e9efdf;padding:18px;border-radius:12px;margin:20px 0}.suggestion p{margin:8px 0 14px}</style></head><body><header><div class="brand"><span class="mark" aria-hidden="true">ϟ</span><strong>Nogginbox</strong></div><button id="nav">My record</button></header><main id="app" tabindex="-1"></main>
 <script>
 const games=[
  ['Gauge Check','Arithmetic','±','Find the missing reading in an equation.'],
@@ -43,11 +43,56 @@ function round(){const s=session,id=s.ids[s.pos],g=games[id],q=puzzle(id,s.daily
  const buttons=[...board.querySelectorAll('button')];buttons.forEach((btn,i)=>btn.onclick=()=>{const ok=q.choices[i]===q.answer;s.score+=Number(ok);s.hits.push(ok);buttons.forEach((el,j)=>{el.disabled=true;if(q.choices[j]===q.answer)el.className='correct';else if(j===i)el.className='wrong'});
  document.querySelector('#feedback').innerHTML='<p><b>'+(ok?'Correct.':'Answer · '+q.answer+'.')+'</b> '+q.why+'</p><button class="primary" id="next">'+(s.pos+1===s.ids.length?'See result':'Next puzzle →')+'</button>';document.querySelector('#next').onclick=()=>{s.pos++;if(s.pos===s.ids.length)finish();else round()}})}
  if(q.signal){board.innerHTML='<div class="prompt">'+q.signal+'</div><button class="primary">Hide signal &amp; answer</button>';board.querySelector('button').onclick=ask}else ask()}
+function roundBreakdown(ids,hits){
+  return [...new Set(ids)].map(id=>{
+    const positions=ids.map((game,i)=>game===id?i:-1).filter(i=>i>=0);
+    return {id,correct:positions.filter(i=>hits[i]).length,total:positions.length};
+  });
+}
+function recentScores(){
+  const samples=games.map(()=>[]);
+  for(const entry of history){
+    const oldGame=games.findIndex(game=>game[0]===entry.name);
+    const rows=entry.games || [{id:oldGame,correct:entry.score,total:entry.total}];
+    for(const row of rows){
+      if(!samples[row.id] || !Number.isInteger(row.total) || row.total<1 ||
+         !Number.isInteger(row.correct) || row.correct<0 || row.correct>row.total)continue;
+      samples[row.id].push(row);
+      if(samples[row.id].length>5)samples[row.id].shift();
+    }
+  }
+  return samples.map((rows,id)=>({id,correct:rows.reduce((sum,r)=>sum+r.correct,0),
+    total:rows.reduce((sum,r)=>sum+r.total,0)}));
+}
+function practicePick(){
+  const eligible=recentScores().filter(r=>r.total>=5);
+  eligible.sort((a,b)=>a.correct/a.total-b.correct/b.total || b.total-a.total || a.id-b.id);
+  if(eligible.length){
+    const best=eligible[0];
+    return {id:best.id,reason:best.correct+' of '+best.total+' correct across recent rounds. '+(eligible.length===1?'This is your first game with five recorded answers.':'This is your lowest recent accuracy among games with five recorded answers.')};
+  }
+  const ordered=[0,1,2].sort((a,b)=>score(a)-score(b));
+  if(profile.scores.length===9)return {id:tracks[ordered[0]].game,reason:'Based on your opening round in '+tracks[ordered[0]].name.toLowerCase()+'.'};
+  return {id:tracks[profile.goal].game,reason:'Start with your selected focus. Five recorded answers give you a practice baseline.'};
+}
+function practiceSuggestion(container){
+  const pick=practicePick(), section=document.createElement('section');
+  section.className='suggestion';
+  const heading=document.createElement('h3');heading.textContent='Next practice · '+games[pick.id][0];
+  const note=document.createElement('p');note.textContent=pick.reason;
+  const button=document.createElement('button');button.textContent='Practice five puzzles →';
+  button.onclick=()=>begin(Array(5).fill(pick.id),false);
+  section.append(heading,note,button);container.append(section);
+}
+
 function finish(){const s=session,name=s.planName||(s.daily?'Daily circuit':games[s.ids[0]][0]);
  if(s.planName&&!profile.days.includes(s.day)){profile.days.push(s.day);saveProfile()};
- history.push({day:s.day,name,score:s.score,total:s.ids.length});try{localStorage.setItem(storeKey,JSON.stringify(history))}catch{persistent=false}
- session=null;page='result';nav.textContent='My record';app.innerHTML='<section class="panel"><small>Round complete</small><h1>'+name+'</h1><div class="prompt">'+s.score+' / '+s.ids.length+'</div>'+[...new Set(s.ids)].map(id=>'<div class="log line">'+games[id][0]+'<b>'+s.hits.filter((h,i)=>s.ids[i]===id&&h).length+' / '+s.ids.filter(x=>x===id).length+'</b></div>').join('')+'<p>'+(persistent?'Saved to this browser.':'Record available for this visit only.')+'</p><button id="back" class="primary">Back to the bench</button></section>';document.querySelector('#back').onclick=home;app.focus()}
-function record(){page='record';nav.textContent='Back to bench';app.innerHTML='<section class="panel"><small>Personal log</small><h1>My record</h1><p>'+history.length+' completed rounds</p><div id="entries"></div></section>';const entries=document.querySelector('#entries');if(!history.length)entries.textContent='Finish a practice round or daily circuit to log your first score.';
+ history.push({day:s.day,name,score:s.score,total:s.ids.length,games:roundBreakdown(s.ids,s.hits)});try{localStorage.setItem(storeKey,JSON.stringify(history))}catch{persistent=false}
+ session=null;page='result';nav.textContent='My record';app.innerHTML='<section class="panel"><small>Round complete</small><h1>'+name+'</h1><div class="prompt">'+s.score+' / '+s.ids.length+'</div>'+[...new Set(s.ids)].map(id=>'<div class="log line">'+games[id][0]+'<b>'+s.hits.filter((h,i)=>s.ids[i]===id&&h).length+' / '+s.ids.filter(x=>x===id).length+'</b></div>').join('')+'<p>'+(persistent?'Saved to this browser.':'Record available for this visit only.')+'</p><button id="back" class="primary">Back to the bench</button></section>';document.querySelector('#back').onclick=home;practiceSuggestion(app.querySelector('.panel'));app.focus()}
+function record(){page='record';nav.textContent='Back to bench';app.innerHTML='<section class="panel"><small>Personal log</small><h1>My record</h1><p>'+history.length+' completed rounds</p><div id="skillcard"></div><h2>Round history</h2><div id="entries"></div></section>';const entries=document.querySelector('#entries');if(!history.length)entries.textContent='Finish a practice round or daily circuit to log your first score.';
+ const card=document.querySelector('#skillcard');
+ card.innerHTML='<h2>Practice scorecard</h2><p>Correct answers across the last five scored rounds for each game.</p>'+recentScores().map(r=>'<div class="line log"><span>'+games[r.id][0]+'</span><b>'+(r.total?r.correct+' / '+r.total:'No score yet')+'</b></div>').join('');
+ practiceSuggestion(card);
  for(const h of [...history].reverse()){const row=document.createElement('div');row.className='log';row.textContent=h.day+' · '+h.name+' · '+h.score+'/'+h.total;entries.append(row)}app.focus()}
 const profileKey = 'nogginbox-profile-v1';
 const tracks = [
@@ -158,8 +203,7 @@ function summary() {
   document.querySelector('#open-plan').onclick=()=>{stage('home');home()};
 }
 function planIds(day) {
-  const weakest=[0,1,2].sort((a,b)=>score(a)-score(b))[0];
-  const rotation=[tracks[profile.goal].game,tracks[weakest].game,(day-1)%games.length];
+  const rotation=[tracks[profile.goal].game,practicePick().id,(day-1)%games.length];
   return Array.from({length:profile.length},(_,i)=>rotation[i%3]);
 }
 function planCard() {

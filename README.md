@@ -8,7 +8,7 @@ A pocket puzzle arcade inspired by the Copper Country. Spend a few minutes at th
 
 ## Play
 
-Open index.html in a desktop browser, or serve the project folder with `python3 -m http.server 8000` and open http://localhost:8000. For regular iPhone use, serve the same file on a static HTTPS host and bookmark it in Safari. All fonts, styles and game logic are included. A downloaded copy works offline in a browser that executes local HTML.
+Open index.html in a desktop browser, or serve the project folder with `python3 -m http.server 8000` and open http://localhost:8000. For iPhone installation, serve the full repository on HTTPS. Open the site in Safari and use Share → Add to Home Screen. Once the service worker finishes caching the first online visit, the app can launch offline. Saved progress belongs to the browser or installed app where you played. All fonts, styles and game logic are included. A downloaded copy works offline in a browser that executes local HTML.
 
 ## The daily ritual
 
@@ -24,7 +24,7 @@ The home screen shows today's three games before you start. Each stop has three 
 | Parcel Route | Follow a delivery slip across a four-by-four board and tap the final address. | B2 → east → north → C1 |
 | Channel Scan | Count exact matches in a strip of similar two-character call signs. | B8 · 8B · BB · B8 → two B8 signals |
 
-Each answer locks on the first tap. A correct answer earns one point. Feedback explains the answer before advancing. There is no timer. Leaving a round early discards it. A completed scorebook entry contains the local start date, mode or game, score and question count. Storage belongs to that browser and origin. Clearing site data clears the scorebook.
+Each answer locks on the first tap. A correct answer earns one point. Feedback explains the answer before advancing. There is no timer. Closing or refreshing restores the active arcade round, including hidden memory prompts and locked answers. Choosing Exit round and confirming discards it. A completed scorebook entry contains the local start date, mode or game, score and question count. Storage belongs to that browser and origin. Clearing site data clears the scorebook.
 
 ## Design
 
@@ -40,10 +40,8 @@ See [the product plan](PRODUCT_PLAN.md) for the release sequence and acceptance 
 
 ## Additional backlog
 
-1. **Installable iPhone edition.** Add icons, a manifest and a service worker. Acceptance: after one online visit, the installed app launches and completes a circuit in airplane mode.
 2. **Personal-best comparison.** Show a game's previous best and last five practice scores on its results screen. Acceptance: the first run establishes a baseline and daily runs stay separate from practice.
 3. **Circuit builder.** Choose three games and save a named rotation. Acceptance: the rotation survives a reload and each game contributes three questions.
-4. **Pause and resume.** Save the active puzzle, choice order and answered state. Acceptance: closing halfway through a daily run resumes the same question without awarding duplicate points.
 5. **Portable scorebook.** Export versioned JSON and validate imports. Acceptance: a round trip restores every run and importing the same export twice adds no duplicates.
 
 ## Release check

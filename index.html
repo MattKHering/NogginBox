@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173c35"><title>Nogginbox · Puzzle arcade</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173c35"><link rel="manifest" href="./app.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><title>Nogginbox · Puzzle arcade</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f2e8;color:#173c35;font:16px/1.5 system-ui,sans-serif}main,header{width:min(900px,92%);margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid #b9b9a7;gap:12px}header strong{font: bold clamp(19px,4vw,27px) Georgia}.brand{display:flex;align-items:center;gap:10px}.mark{background:#173c35;color:#f7be84;padding:3px 8px;border-radius:6px;font-weight:bold}button{font:inherit;color:inherit;cursor:pointer;background:#fffdf5;border:1px solid #9caa99;border-radius:9px;padding:10px 15px;min-height:44px}button:focus-visible{outline:3px solid #bd571f;outline-offset:3px}button:hover{border-color:#275b4c}main{padding:28px 0 60px}.hero{background:#173c35;color:#fff9e7;position:relative;overflow:hidden;border-radius:18px;padding:clamp(24px,5vw,48px);isolation:isolate}.hero:after{content:"";position:absolute;z-index:-1;right:-110px;bottom:-165px;width:360px;height:360px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 13px,#81ac8b60 14px 15px,transparent 16px 24px)}h1,h2,h3{font-family:Georgia,serif;line-height:1.13;margin:0}h1{font-size:clamp(38px,7vw,70px);letter-spacing:-.05em}h2{font-size:30px;margin:28px 0 16px}h3{font-size:22px}.eyebrow,small{font: bold 12px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}.hero .eyebrow{color:#edbc89;margin-bottom:12px}.hero p{max-width:480px}.primary{background:#f4bf89;color:#24392d;border-color:transparent;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,236px),1fr));gap:12px}.card{text-align:left;border-color:#c5c8b8;padding:20px;display:grid;gap:10px}.card p{margin:0;font-size:14px}.symbol{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:#deead8;color:#285441;font:bold 24px Georgia}.card:nth-child(3n+2) .symbol{background:#f3dec7;color:#834520}.card:nth-child(3n) .symbol{background:#dce6ec;color:#36546b}.panel{max-width:600px;margin:12px auto;background:#fffdf6;border:1px solid #c4c9b7;border-radius:18px;padding:clamp(20px,5vw,40px)}.panel h1{font-size:38px}.prompt{font: bold clamp(25px,5.8vw,42px)/1.4 Georgia;margin:22px 0;overflow-wrap:anywhere}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choices button{font-size:21px;font-weight:650}.line{display:flex;justify-content:space-between;align-items:center;gap:12px}.correct{background:#def0d7}.wrong{background:#f3ded2}button:disabled{opacity:1;cursor:default}.bar{height:5px;background:#dae0d3;margin:16px 0}.bar i{display:block;height:100%;background:#af602f}.log{border-bottom:1px solid #d3d7c9;padding:12px 0}.feedback{margin-top:16px}.feedback:empty{display:none}@media(max-width:480px){header{padding:14px 0}.grid{grid-template-columns:1fr 1fr;gap:8px}.card{padding:14px}.card h3{font-size:19px}.brand{gap:6px}.hero:after{right:-185px}main{padding-top:16px}}
 body{background:#f4efe3}.intro{background:#193d38;color:#fff8e9;border-radius:22px;padding:clamp(24px,6vw,60px);max-width:680px;margin:auto}.intro h1{font-size:clamp(36px,7vw,64px);margin:10px 0}.intro small{color:#f4c493}.intro p{max-width:46ch;color:#e1e9db}.intro button,.pick{color:#143b34}.intro .primary{margin-top:14px}.intro fieldset{border:0;padding:0;margin:20px 0}.intro legend{font-weight:700;margin-bottom:8px}.pick{display:inline-flex;gap:6px;align-items:center;padding:10px 12px;margin:0 5px 6px 0;background:#f4efdf;border-radius:7px;cursor:pointer}.pick:has(:checked){background:#f5bd83}.stamp-art{display:flex;gap:10px;padding:24px 0}.stamp-art span,.seal{display:grid;place-items:center;background:#e8aa76;color:#193d38;border:5px double #193d38;border-radius:14px;width:clamp(65px,18vw,100px);aspect-ratio:1;font:bold 42px Georgia}.stamp-art span:nth-child(2){background:#c9dfb4;transform:rotate(-6deg)}.stamp-art span:last-child{background:#9ecfc8}.seal{margin:24px 0}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,290px);margin:18px 0}.tiles>*{display:grid;place-items:center;aspect-ratio:1;border-radius:10px;font: bold 25px monospace;background:#f2edd9;color:#1c4640}.tiles .ink{background:#f1b17b;color:#263f33}.intro button:disabled{opacity:.65}.intro button:focus-visible,.pick:focus-within{outline:3px solid #92d9ff}.ticket{display:flex;align-items:center;gap:14px;background:#f0e6cb;color:#173c35;padding:18px;border-radius:10px;width:fit-content;margin:20px 0}.ticket b{font: bold 32px Georgia}.intro input[type=text]{display:block;width:min(100%,220px);font:22px monospace;padding:10px;border-radius:8px;border:1px solid #8a9c8c}.plan{border-bottom:1px solid #bcc4b8;padding:24px 0}.plan h2{margin:5px 0;font-size:26px}progress{accent-color:#456c46;width:min(320px,100%)}.intro .log{border-color:#618176}.suggestion{background:#e9efdf;padding:18px;border-radius:12px;margin:20px 0}.suggestion p{margin:8px 0 14px}.route-slip{padding:14px 16px;background:#f7e7c9;border-left:4px solid #9e6636;margin-bottom:14px}.directions{display:flex;gap:4px 22px;flex-wrap:wrap;padding-left:22px;margin:6px 0}.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:370px}.map button{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:54px;padding:4px;font:bold 18px ui-monospace,monospace}.map .depot{border:2px dashed #39735c;background:#e4ecdf}.map small{font-size:10px}</style></head><body><header><div class="brand"><span class="mark" aria-hidden="true">ϟ</span><strong>Nogginbox</strong></div><button id="nav">My record</button></header><main id="app" tabindex="-1"></main>
@@ -26,7 +26,40 @@ function home(){session=null;page='home';nav.textContent='My record';
  planCard();
  document.querySelector('#daily').onclick=()=>begin(order.flatMap(i=>[i,i,i]),true);
  document.querySelectorAll('.card').forEach(b=>b.onclick=()=>begin(Array(5).fill(Number(b.dataset.id)),false))}
-function begin(ids,daily,planName=''){const day=dateKey();session={ids,daily,planName,day,pos:0,score:0,hits:[],rng:daily?seeded(day+' rounds'):Math.random};page='play';nav.textContent='Exit round';round()}
+const activeKey='nogginbox-active-v1';
+function saveRound(){
+  try{localStorage.setItem(activeKey,JSON.stringify(session))}catch{persistent=false}
+}
+function forgetRound(){
+  try{localStorage.removeItem(activeKey)}catch{persistent=false}
+}
+function readRound(){
+  try{
+    const s=JSON.parse(localStorage.getItem(activeKey));
+    if(!s || typeof s.token!=='string' || typeof s.seed!=='string' ||
+       typeof s.daily!=='boolean' || !/^\d{4}-\d{2}-\d{2}$/.test(s.day) ||
+       !/^(Training day (?:[1-9]|[12]\d|30))?$/.test(s.planName) ||
+       !Array.isArray(s.ids) || !s.ids.length || s.ids.length>9 ||
+       !s.ids.every(id=>Number.isInteger(id)&&games[id]) ||
+       !Number.isInteger(s.pos) || s.pos<0 || s.pos>=s.ids.length ||
+       !Array.isArray(s.answers) || ![s.pos,s.pos+1].includes(s.answers.length) ||
+       !s.answers.every((a,i)=>Number.isInteger(a)&&a>=0&&a<questionAt(s,i).choices.length))return null;
+    if(history.some(h=>h.token===s.token))return null;
+    return s;
+  }catch{return null}
+}
+function begin(ids,daily,planName=''){
+  const day=dateKey(), token=typeof crypto!=='undefined' && crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random();
+  session={ids,daily,planName,day,token,seed:daily?day+' rounds':token,pos:0,answers:[],hidden:false};
+  saveRound();openRound();
+}
+function questionAt(s,index){
+  const rng=seeded(s.seed);
+  let question;
+  for(let i=0;i<=index;i++)question=puzzle(s.ids[i],s.daily?i%3:i,rng);
+  return question;
+}
+function openRound(){page='play';nav.textContent='Exit round';round()}
 function parcelRoute(level,random){
   const size=4;
   const steps=Math.min(6,3+level);
@@ -74,12 +107,38 @@ function puzzle(id,level,r){
  const signs=['B8','8B','BB','88'],target=signs[int(0,3)],count=int(1,4),others=signs.filter(x=>x!==target),strip=mix([...Array(count).fill(target),...Array.from({length:7+level-count},()=>others[int(0,2)])],r);
  return numeric(strip.join('  ·  '),count,'There are '+count+' copies of '+target+'.',{instruction:'Count the '+target+' signals.'})
 }
-function round(){const s=session,id=s.ids[s.pos],g=games[id],q=puzzle(id,s.daily?s.pos%3:s.pos,s.rng);
- app.innerHTML='<section class="panel"><div class="line"><small>'+ (s.planName||(s.daily?'Daily circuit':'Practice'))+'</small><small>'+ (s.pos+1)+' / '+s.ids.length+'</small></div><div class="bar"><i style="width:'+100*s.pos/s.ids.length+'%"></i></div><h1>'+g[0]+'</h1><p>'+(q.instruction||g[3])+'</p><div id="board"></div><div class="feedback" id="feedback" aria-live="polite"></div></section>';app.focus();
- const board=document.querySelector('#board');function ask(){board.innerHTML=puzzleBoard(q);
- const buttons=[...board.querySelectorAll('button')];buttons.forEach((btn,i)=>btn.onclick=()=>{const ok=q.choices[i]===q.answer;s.score+=Number(ok);s.hits.push(ok);buttons.forEach((el,j)=>{el.disabled=true;if(q.choices[j]===q.answer)el.className='correct';else if(j===i)el.className='wrong'});
- document.querySelector('#feedback').innerHTML='<p><b>'+(ok?'Correct.':'Answer · '+q.answer+'.')+'</b> '+q.why+'</p><button class="primary" id="next">'+(s.pos+1===s.ids.length?'See result':'Next puzzle →')+'</button>';document.querySelector('#next').onclick=()=>{s.pos++;if(s.pos===s.ids.length)finish();else round()}})}
- if(q.signal){board.innerHTML='<div class="prompt">'+q.signal+'</div><button class="primary">Hide signal &amp; answer</button>';board.querySelector('button').onclick=ask}else ask()}
+function round(){
+  const s=session,q=questionAt(s,s.pos),g=games[s.ids[s.pos]];
+  app.innerHTML='<section class="panel"><div class="line"><small>'+(s.planName||(s.daily?'Daily circuit':'Practice'))+'</small><small>'+(s.pos+1)+' / '+s.ids.length+'</small></div><div class="bar"><i style="width:'+100*s.pos/s.ids.length+'%"></i></div><h1>'+g[0]+'</h1><p>'+(q.instruction||g[3])+'</p><div id="board"></div><div id="feedback" aria-live="polite"></div></section>';
+  app.focus();
+  const board=document.querySelector('#board');
+  if(q.signal&&!s.hidden&&s.answers.length===s.pos){
+    board.innerHTML='<div class="prompt">'+q.signal+'</div><button class="primary">Hide signal &amp; answer</button>';
+    board.querySelector('button').onclick=()=>{s.hidden=true;saveRound();round()};
+    return;
+  }
+  board.innerHTML=puzzleBoard(q);
+  const buttons=[...board.querySelectorAll('button')];
+  const chosen=s.answers[s.pos];
+  if(chosen===undefined){
+    buttons.forEach((button,i)=>button.onclick=()=>{
+      if(s.answers.length!==s.pos)return;
+      s.answers.push(i);saveRound();round();
+    });
+    return;
+  }
+  buttons.forEach((button,i)=>{
+    button.disabled=true;
+    if(q.choices[i]===q.answer)button.className='correct';
+    else if(i===chosen)button.className='wrong';
+  });
+  const correct=q.choices[chosen]===q.answer;
+  document.querySelector('#feedback').innerHTML='<p><b>'+(correct?'Correct.':'Answer · '+q.answer+'.')+'</b> '+q.why+'</p><button class="primary" id="next">'+(s.pos+1===s.ids.length?'See result':'Next puzzle →')+'</button>';
+  document.querySelector('#next').onclick=()=>{
+    if(s.pos+1===s.ids.length){finish();return}
+    s.pos++;s.hidden=false;saveRound();round();
+  };
+}
 function roundBreakdown(ids,hits){
   return [...new Set(ids)].map(id=>{
     const positions=ids.map((game,i)=>game===id?i:-1).filter(i=>i>=0);
@@ -123,9 +182,12 @@ function practiceSuggestion(container){
 }
 
 function finish(){const s=session,name=s.planName||(s.daily?'Daily circuit':games[s.ids[0]][0]);
+ s.hits=s.answers.map((answer,i)=>{const q=questionAt(s,i);return q.choices[answer]===q.answer});
+ s.score=s.hits.filter(Boolean).length;
+ try{const saved=JSON.parse(localStorage.getItem(storeKey)||'null');if(persistent&&Array.isArray(saved))history=saved}catch{persistent=false}
  if(s.planName&&!profile.days.includes(s.day)){profile.days.push(s.day);saveProfile()};
- history.push({day:s.day,name,score:s.score,total:s.ids.length,games:roundBreakdown(s.ids,s.hits)});try{localStorage.setItem(storeKey,JSON.stringify(history))}catch{persistent=false}
- session=null;page='result';nav.textContent='My record';app.innerHTML='<section class="panel"><small>Round complete</small><h1>'+name+'</h1><div class="prompt">'+s.score+' / '+s.ids.length+'</div>'+[...new Set(s.ids)].map(id=>'<div class="log line">'+games[id][0]+'<b>'+s.hits.filter((h,i)=>s.ids[i]===id&&h).length+' / '+s.ids.filter(x=>x===id).length+'</b></div>').join('')+'<p>'+(persistent?'Saved to this browser.':'Record available for this visit only.')+'</p><button id="back" class="primary">Back to the bench</button></section>';document.querySelector('#back').onclick=home;practiceSuggestion(app.querySelector('.panel'));app.focus()}
+ if(!history.some(h=>h.token===s.token))history.push({token:s.token,day:s.day,name,score:s.score,total:s.ids.length,games:roundBreakdown(s.ids,s.hits)});try{localStorage.setItem(storeKey,JSON.stringify(history))}catch{persistent=false}
+ forgetRound();session=null;page='result';nav.textContent='My record';app.innerHTML='<section class="panel"><small>Round complete</small><h1>'+name+'</h1><div class="prompt">'+s.score+' / '+s.ids.length+'</div>'+[...new Set(s.ids)].map(id=>'<div class="log line">'+games[id][0]+'<b>'+s.hits.filter((h,i)=>s.ids[i]===id&&h).length+' / '+s.ids.filter(x=>x===id).length+'</b></div>').join('')+'<p>'+(persistent?'Saved to this browser.':'Record available for this visit only.')+'</p><button id="back" class="primary">Back to the bench</button></section>';document.querySelector('#back').onclick=home;practiceSuggestion(app.querySelector('.panel'));app.focus()}
 function record(){page='record';nav.textContent='Back to bench';app.innerHTML='<section class="panel"><small>Personal log</small><h1>My record</h1><p>'+history.length+' completed rounds</p><div id="skillcard"></div><h2>Round history</h2><div id="entries"></div></section>';const entries=document.querySelector('#entries');if(!history.length)entries.textContent='Finish a practice round or daily circuit to log your first score.';
  const card=document.querySelector('#skillcard');
  card.innerHTML='<h2>Practice scorecard</h2><p>Correct answers across the last five scored rounds for each game.</p>'+recentScores().map(r=>'<div class="line log"><span>'+games[r.id][0]+'</span><b>'+(r.total?r.correct+' / '+r.total:'No score yet')+'</b></div>').join('');
@@ -254,6 +316,7 @@ function planCard() {
   else if(!played&&complete<30)section.querySelector('button').onclick=()=>begin(planIds(day),false,'Training day '+day);
 }
 function launch(){
+  session=readRound();if(session){openRound();return}
   if(profile.stage==='home')home();
   else if(profile.stage==='summary')summary();
   else if(profile.stage==='baseline')baseline();
@@ -261,5 +324,6 @@ function launch(){
   else welcome();
 }
 
-nav.onclick=()=>{if(page==='intro'){stage('home');home()}else if(page==='play'){if(confirm('Leave this unfinished round?'))home()}else if(page==='record')home();else record()};launch();
+if(typeof navigator!=='undefined' && 'serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+nav.onclick=()=>{if(page==='intro'){stage('home');home()}else if(page==='play'){if(confirm('Discard this round? Closing the app instead will save your place.')){forgetRound();home()}}else if(page==='record')home();else record()};launch();
 </script></body></html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173c35"><title>Nogginbox · Puzzle arcade</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f2e8;color:#173c35;font:16px/1.5 system-ui,sans-serif}main,header{width:min(900px,92%);margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid #b9b9a7;gap:12px}header strong{font: bold clamp(19px,4vw,27px) Georgia}.brand{display:flex;align-items:center;gap:10px}.mark{background:#173c35;color:#f7be84;padding:3px 8px;border-radius:6px;font-weight:bold}button{font:inherit;color:inherit;cursor:pointer;background:#fffdf5;border:1px solid #9caa99;border-radius:9px;padding:10px 15px;min-height:44px}button:focus-visible{outline:3px solid #bd571f;outline-offset:3px}button:hover{border-color:#275b4c}main{padding:28px 0 60px}.hero{background:#173c35;color:#fff9e7;position:relative;overflow:hidden;border-radius:18px;padding:clamp(24px,5vw,48px);isolation:isolate}.hero:after{content:"";position:absolute;z-index:-1;right:-110px;bottom:-165px;width:360px;height:360px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 13px,#81ac8b60 14px 15px,transparent 16px 24px)}h1,h2,h3{font-family:Georgia,serif;line-height:1.13;margin:0}h1{font-size:clamp(38px,7vw,70px);letter-spacing:-.05em}h2{font-size:30px;margin:28px 0 16px}h3{font-size:22px}.eyebrow,small{font: bold 12px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}.hero .eyebrow{color:#edbc89;margin-bottom:12px}.hero p{max-width:480px}.primary{background:#f4bf89;color:#24392d;border-color:transparent;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,236px),1fr));gap:12px}.card{text-align:left;border-color:#c5c8b8;padding:20px;display:grid;gap:10px}.card p{margin:0;font-size:14px}.symbol{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:#deead8;color:#285441;font:bold 24px Georgia}.card:nth-child(3n+2) .symbol{background:#f3dec7;color:#834520}.card:nth-child(3n) .symbol{background:#dce6ec;color:#36546b}.panel{max-width:600px;margin:12px auto;background:#fffdf6;border:1px solid #c4c9b7;border-radius:18px;padding:clamp(20px,5vw,40px)}.panel h1{font-size:38px}.prompt{font: bold clamp(25px,5.8vw,42px)/1.4 Georgia;margin:22px 0;overflow-wrap:anywhere}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choices button{font-size:21px;font-weight:650}.line{display:flex;justify-content:space-between;align-items:center;gap:12px}.correct{background:#def0d7}.wrong{background:#f3ded2}button:disabled{opacity:1;cursor:default}.bar{height:5px;background:#dae0d3;margin:16px 0}.bar i{display:block;height:100%;background:#af602f}.log{border-bottom:1px solid #d3d7c9;padding:12px 0}.feedback{margin-top:16px}.feedback:empty{display:none}@media(max-width:480px){header{padding:14px 0}.grid{grid-template-columns:1fr 1fr;gap:8px}.card{padding:14px}.card h3{font-size:19px}.brand{gap:6px}.hero:after{right:-185px}main{padding-top:16px}}
+body{background:#f4efe3}.intro{background:#193d38;color:#fff8e9;border-radius:22px;padding:clamp(24px,6vw,60px);max-width:680px;margin:auto}.intro h1{font-size:clamp(36px,7vw,64px);margin:10px 0}.intro small{color:#f4c493}.intro p{max-width:46ch;color:#e1e9db}.intro button,.pick{color:#143b34}.intro .primary{margin-top:14px}.intro fieldset{border:0;padding:0;margin:20px 0}.intro legend{font-weight:700;margin-bottom:8px}.pick{display:inline-flex;gap:6px;align-items:center;padding:10px 12px;margin:0 5px 6px 0;background:#f4efdf;border-radius:7px;cursor:pointer}.pick:has(:checked){background:#f5bd83}.stamp-art{display:flex;gap:10px;padding:24px 0}.stamp-art span,.seal{display:grid;place-items:center;background:#e8aa76;color:#193d38;border:5px double #193d38;border-radius:14px;width:clamp(65px,18vw,100px);aspect-ratio:1;font:bold 42px Georgia}.stamp-art span:nth-child(2){background:#c9dfb4;transform:rotate(-6deg)}.stamp-art span:last-child{background:#9ecfc8}.seal{margin:24px 0}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,290px);margin:18px 0}.tiles>*{display:grid;place-items:center;aspect-ratio:1;border-radius:10px;font: bold 25px monospace;background:#f2edd9;color:#1c4640}.tiles .ink{background:#f1b17b;color:#263f33}.intro button:disabled{opacity:.65}.intro button:focus-visible,.pick:focus-within{outline:3px solid #92d9ff}.ticket{display:flex;align-items:center;gap:14px;background:#f0e6cb;color:#173c35;padding:18px;border-radius:10px;width:fit-content;margin:20px 0}.ticket b{font: bold 32px Georgia}.intro input[type=text]{display:block;width:min(100%,220px);font:22px monospace;padding:10px;border-radius:8px;border:1px solid #8a9c8c}.plan{border-bottom:1px solid #bcc4b8;padding:24px 0}.plan h2{margin:5px 0;font-size:26px}progress{accent-color:#456c46;width:min(320px,100%)}.intro .log{border-color:#618176}</style></head><body><header><div class="brand"><span class="mark" aria-hidden="true">ϟ</span><strong>Nogginbox</strong></div><button id="nav">My record</button></header><main id="app" tabindex="-1"></main>
+<script>
+const games=[
+ ['Gauge Check','Arithmetic','±','Find the missing reading in an equation.'],
+ ['Relay Trace','Memory','▦','Memorize a signal, then recover one digit.'],
+ ['Switchback','Patterns','↗','Predict the next value in an alternating climb.'],
+ ['Bearing Shift','Spatial','↱','Track a heading through two turns.'],
+ ['Parity Gate','Logic','⊕','Decide which pair opens a two-input gate.'],
+ ['Channel Scan','Attention','≋','Count one call sign among similar signals.']
+];
+const app=document.querySelector('#app'),nav=document.querySelector('#nav');
+const storeKey='copper-circuit-v1';
+let history=[],persistent=true,session=null,page='home';
+try{history=JSON.parse(localStorage.getItem(storeKey)||'[]');if(!Array.isArray(history))history=[]}catch{persistent=false}
+const dateKey=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+function seeded(key){let n=2166136261;for(const c of key)n=Math.imul(n^c.charCodeAt(0),16777619);return ()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296}}
+function mix(a,r){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function home(){session=null;page='home';nav.textContent='My record';
+ const order=mix(games.map((_,i)=>i),seeded(dateKey())).slice(0,3);
+ app.innerHTML='<section class="hero"><div class="eyebrow">Daily circuit · '+dateKey()+'</div><h1>Three stops.<br>One circuit.</h1><p>'+order.map(i=>games[i][0]).join(' · ')+'</p><button class="primary" id="daily">Play today’s circuit →</button></section><h2>Practice bench</h2><div class="grid">'+games.map((g,i)=>'<button class="card" data-id="'+i+'"><span class="symbol" aria-hidden="true">'+g[2]+'</span><small>'+g[1]+'</small><h3>'+g[0]+'</h3><p>'+g[3]+'</p></button>').join('')+'</div>';
+ planCard();
+ document.querySelector('#daily').onclick=()=>begin(order.flatMap(i=>[i,i,i]),true);
+ document.querySelectorAll('.card').forEach(b=>b.onclick=()=>begin(Array(5).fill(Number(b.dataset.id)),false))}
+function begin(ids,daily,planName=''){const day=dateKey();session={ids,daily,planName,day,pos:0,score:0,hits:[],rng:daily?seeded(day+' rounds'):Math.random};page='play';nav.textContent='Exit round';round()}
+function puzzle(id,level,r){
+ const int=(a,b)=>a+Math.floor(r()*(b-a+1)), a=int(3,9)+level,b=int(2,7),c=int(2,6);
+ const numeric=(prompt,value,why,extra={})=>({prompt,choices:mix([value,value+1,value-1,value+int(2,4)],r),answer:value,why,...extra});
+ if(id===0)return numeric(a+' × ? + '+c+' = '+(a*b+c),b,'Subtract '+c+' to get '+a*b+', then divide by '+a+'.');
+ if(id===1){const digits=Array.from({length:4+Math.min(3,level)},()=>int(1,8));const index=int(0,digits.length-1);return numeric('Which digit was in position '+(index+1)+'?',digits[index],'The signal was '+digits.join(' · ')+'.',{signal:digits.join(' · ')})}
+ if(id===2){const step=b+c;return numeric([a,a+b,a+b+step,a+2*b+step,'?'].join(' · '),a+2*b+2*step,'The increases alternate between '+b+' and '+step+'.')}
+ if(id===3){const dirs=['North','East','South','West'],start=int(0,3),t=int(1,3),u=int(1,3),end=(start+t-u+4)%4;return {prompt:'Face '+dirs[start]+'. Turn right '+(90*t)+'°, then left '+(90*u)+'°.',choices:mix([...dirs],r),answer:dirs[end],why:'The first turn points '+dirs[(start+t)%4]+'. The second points '+dirs[end]+'.'}}
+ if(id===4){const even=int(0,1),higher=int(0,1),rule=(even?'even':'odd'),rel=higher?'greater':'less',pair=(match,up)=>{const x=int(3,9)*2+(even?0:1)+(match?0:1);return x+' / '+(x+(up?1:-1)*int(1,4))},answer=pair(true,higher);return {prompt:'First number '+rule+'. Second number '+rel+' than the first.',answer,choices:mix([answer,pair(false,higher),pair(true,!higher),pair(false,!higher)],r),why:answer+' meets both conditions.'}}
+ const signs=['B8','8B','BB','88'],target=signs[int(0,3)],count=int(1,4),others=signs.filter(x=>x!==target),strip=mix([...Array(count).fill(target),...Array.from({length:7+level-count},()=>others[int(0,2)])],r);
+ return numeric(strip.join('  ·  '),count,'There are '+count+' copies of '+target+'.',{instruction:'Count the '+target+' signals.'})
+}
+function round(){const s=session,id=s.ids[s.pos],g=games[id],q=puzzle(id,s.daily?s.pos%3:s.pos,s.rng);
+ app.innerHTML='<section class="panel"><div class="line"><small>'+ (s.planName||(s.daily?'Daily circuit':'Practice'))+'</small><small>'+ (s.pos+1)+' / '+s.ids.length+'</small></div><div class="bar"><i style="width:'+100*s.pos/s.ids.length+'%"></i></div><h1>'+g[0]+'</h1><p>'+(q.instruction||g[3])+'</p><div id="board"></div><div class="feedback" id="feedback" aria-live="polite"></div></section>';app.focus();
+ const board=document.querySelector('#board');function ask(){board.innerHTML='<div class="prompt">'+q.prompt+'</div><div class="choices">'+q.choices.map(v=>'<button>'+v+'</button>').join('')+'</div>';
+ const buttons=[...board.querySelectorAll('button')];buttons.forEach((btn,i)=>btn.onclick=()=>{const ok=q.choices[i]===q.answer;s.score+=Number(ok);s.hits.push(ok);buttons.forEach((el,j)=>{el.disabled=true;if(q.choices[j]===q.answer)el.className='correct';else if(j===i)el.className='wrong'});
+ document.querySelector('#feedback').innerHTML='<p><b>'+(ok?'Correct.':'Answer · '+q.answer+'.')+'</b> '+q.why+'</p><button class="primary" id="next">'+(s.pos+1===s.ids.length?'See result':'Next puzzle →')+'</button>';document.querySelector('#next').onclick=()=>{s.pos++;if(s.pos===s.ids.length)finish();else round()}})}
+ if(q.signal){board.innerHTML='<div class="prompt">'+q.signal+'</div><button class="primary">Hide signal &amp; answer</button>';board.querySelector('button').onclick=ask}else ask()}
+function finish(){const s=session,name=s.planName||(s.daily?'Daily circuit':games[s.ids[0]][0]);
+ if(s.planName&&!profile.days.includes(s.day)){profile.days.push(s.day);saveProfile()};
+ history.push({day:s.day,name,score:s.score,total:s.ids.length});try{localStorage.setItem(storeKey,JSON.stringify(history))}catch{persistent=false}
+ session=null;page='result';nav.textContent='My record';app.innerHTML='<section class="panel"><small>Round complete</small><h1>'+name+'</h1><div class="prompt">'+s.score+' / '+s.ids.length+'</div>'+[...new Set(s.ids)].map(id=>'<div class="log line">'+games[id][0]+'<b>'+s.hits.filter((h,i)=>s.ids[i]===id&&h).length+' / '+s.ids.filter(x=>x===id).length+'</b></div>').join('')+'<p>'+(persistent?'Saved to this browser.':'Record available for this visit only.')+'</p><button id="back" class="primary">Back to the bench</button></section>';document.querySelector('#back').onclick=home;app.focus()}
+function record(){page='record';nav.textContent='Back to bench';app.innerHTML='<section class="panel"><small>Personal log</small><h1>My record</h1><p>'+history.length+' completed rounds</p><div id="entries"></div></section>';const entries=document.querySelector('#entries');if(!history.length)entries.textContent='Finish a practice round or daily circuit to log your first score.';
+ for(const h of [...history].reverse()){const row=document.createElement('div');row.className='log';row.textContent=h.day+' · '+h.name+' · '+h.score+'/'+h.total;entries.append(row)}app.focus()}
+const profileKey = 'nogginbox-profile-v1';
+const tracks = [
+  {name:'Memory', game:1, title:'Stamp tray', rule:'Study the stamped squares, turn the tray over, then mark the same spots.'},
+  {name:'Math', game:0, title:'Balance slip', rule:'Two bins share a total. Work out how many pieces belong in the second bin.'},
+  {name:'Focus', game:5, title:'Letterpress', rule:'Find the one stamp whose letters are in a different order.'}
+];
+function newProfile() {
+  return {stage:'welcome', goal:0, length:5, seed:Math.random().toString(36), scores:[], days:[]};
+}
+function readProfile() {
+  try {
+    const data=JSON.parse(localStorage.getItem(profileKey));
+    if(data && ['welcome','setup','baseline','summary','home'].includes(data.stage) &&
+      tracks[data.goal] && [3,5,9].includes(data.length) && Array.isArray(data.scores) &&
+      data.scores.length<=9 && Array.isArray(data.days)) return data;
+  } catch { persistent=false }
+  return newProfile();
+}
+let profile=readProfile();
+function saveProfile() {
+  try {localStorage.setItem(profileKey,JSON.stringify(profile))} catch {persistent=false}
+}
+function stage(name) {profile.stage=name;saveProfile()}
+function shell(label,title,description,content) {
+  app.innerHTML='<section class="intro"><small>'+label+'</small><h1>'+title+'</h1><p>'+description+'</p>'+content+'</section>';
+  app.focus();
+}
+function welcome() {
+  page='intro';nav.textContent='Skip to arcade';
+  shell('Nogginbox / Opening round','Open your puzzle box.','Try three pocket puzzles, find your starting scores, and build a daily practice habit.',
+  '<div class="stamp-art" aria-hidden="true"><span>▦</span><span>±</span><span>≋</span></div><button class="primary" id="start">Build my box →</button>');
+  document.querySelector('#start').onclick=()=>{stage('setup');setup()};
+}
+function setup() {
+  page='intro';nav.textContent='Skip to arcade';
+  shell('Your preferences','Pack your box','Choose the skill you want to practice most and the number of puzzles you want each training day.',
+    '<form id="prefs"><fieldset><legend>My focus</legend>'+tracks.map((t,i)=>option('goal',i,t.name,profile.goal===i)).join('')+'</fieldset><fieldset><legend>Daily session</legend>'+[3,5,9].map(n=>option('length',n,n+' puzzles',profile.length===n)).join('')+'</fieldset><button class="primary">Start opening round →</button></form>');
+  document.querySelector('#prefs').onsubmit=e=>{
+    e.preventDefault();const data=new FormData(e.currentTarget);
+    profile.goal=Number(data.get('goal'));profile.length=Number(data.get('length'));
+    stage('baseline');baseline();
+  };
+}
+function option(name,value,label,checked) {
+  return '<label class="pick"><input type="radio" name="'+name+'" value="'+value+'" '+(checked?'checked':'')+'>'+label+'</label>';
+}
+function baseline() {
+  page='intro';nav.textContent='Skip to arcade';
+  const index=profile.scores.length;
+  if(index===9){stage('summary');summary();return}
+  const track=Math.floor(index/3),round=index%3,t=tracks[track];
+  const label='Opening round · '+t.name+' · '+(round+1)+'/3';
+  const random=seeded(profile.seed+'-'+index);
+  const order=mix(Array.from({length:9},(_,i)=>i),random);
+  function answer(correct, explanation) {
+    if(profile.scores.length!==index)return;
+    profile.scores.push(Number(correct));saveProfile();
+    shell(label,correct?'You got it.':'Here’s the answer.',explanation,'<button class="primary" id="continue">'+
+      (index===8?'See my starting scores':round===2?'Next skill →':'Next puzzle →')+'</button>');
+    document.querySelector('#continue').onclick=baseline;
+  }
+  function play() {
+    if(track===0){
+      const marked=order.slice(0,round+2),picked=new Set();
+      shell(label,t.title,'Remember the stamped locations. Hide them when you’re ready.',
+        '<div class="tiles" id="tray"></div><button class="primary" id="hide">Hide stamps</button>');
+      const tray=document.querySelector('#tray'),action=document.querySelector('#hide');
+      function draw(recall){
+        tray.replaceChildren();
+        for(let i=0;i<9;i++){
+          const tile=document.createElement(recall?'button':'span'),active=recall?picked.has(i):marked.includes(i);
+          tile.className='stamp'+(active?' ink':'');tile.textContent=active?'✦':'·';
+          tile.setAttribute('aria-label','Row '+(1+Math.floor(i/3))+', column '+(i%3+1)+(recall?'':active?', stamped':', empty'));
+          if(recall){
+            tile.setAttribute('aria-pressed',String(active));
+            tile.onclick=()=>{if(picked.has(i))picked.delete(i);else if(picked.size<marked.length)picked.add(i);draw(true);tray.children[i].focus()};
+          }
+          tray.append(tile);
+        }
+        if(recall){action.textContent='Check stamps ('+picked.size+'/'+marked.length+')';action.disabled=picked.size!==marked.length}
+      }
+      draw(false);action.onclick=()=>{
+        document.querySelector('.intro p').textContent='Mark the '+marked.length+' stamped locations. Tap again to undo.';
+        draw(true);action.onclick=()=>answer(marked.every(i=>picked.has(i)),'Stamped positions, numbered left to right from the top: '+marked.sort((a,b)=>a-b).map(i=>i+1).join(', ')+'.');
+      };
+    }else if(track===1){
+      const left=order[0]+4,total=left+order[1]+5+round*3;
+      shell(label,t.title,'The two bins contain '+total+' pieces altogether.',
+        '<div class="ticket">Bin A <b>'+left+'</b> Bin B <b>?</b></div><form id="balance"><label for="count">Pieces in bin B</label><input id="count" type="text" inputmode="numeric" pattern="[0-9]+" required autocomplete="off"><button class="primary">Check count</button></form>');
+      document.querySelector('#balance').onsubmit=e=>{e.preventDefault();answer(Number(document.querySelector('#count').value)===total-left,total+' − '+left+' = '+(total-left)+' pieces.')};
+    }else{
+      const [base,odd]=[['PQ','QP'],['bd','db'],['MN','NM']][round],target=order[0];
+      shell(label,t.title,'Tap the stamp that differs from the other eight.','<div class="tiles" id="letters"></div>');
+      const grid=document.querySelector('#letters');
+      for(let i=0;i<9;i++){const b=document.createElement('button');b.textContent=i===target?odd:base;b.onclick=()=>answer(i===target,'Stamp '+(target+1)+' reads '+odd+'. The others read '+base+'.');grid.append(b)}
+    }
+  }
+  if(round===0){shell(label,t.title,t.rule,'<div class="seal" aria-hidden="true">'+['▦','±','≋'][track]+'</div><button id="try" class="primary">Try '+t.title+' →</button>');document.querySelector('#try').onclick=play}
+  else play();
+}
+function score(track){return profile.scores.slice(track*3,track*3+3).reduce((a,b)=>a+b,0)}
+function summary() {
+  page='intro';nav.textContent='Go to arcade';
+  shell('Opening round complete','Your starting scores','Each score counts correct answers across three puzzles. Your practice box mixes your chosen focus with skills from this round.',
+    tracks.map((t,i)=>'<div class="log line">'+t.name+'<b>'+score(i)+' / 3</b></div>').join('')+
+    '<p><b>'+tracks[profile.goal].name+'</b> focus · '+profile.length+' puzzles per training day</p><button class="primary" id="open-plan">Open my 30-day box →</button>');
+  document.querySelector('#open-plan').onclick=()=>{stage('home');home()};
+}
+function planIds(day) {
+  const weakest=[0,1,2].sort((a,b)=>score(a)-score(b))[0];
+  const rotation=[tracks[profile.goal].game,tracks[weakest].game,(day-1)%games.length];
+  return Array.from({length:profile.length},(_,i)=>rotation[i%3]);
+}
+function planCard() {
+  const complete=profile.days.length,played=profile.days.includes(dateKey()),day=Math.min(30,complete+1);
+  const section=document.createElement('section');section.className='plan';
+  const assessed=profile.scores.length===9;
+  section.innerHTML=assessed?'<small>My 30-day box</small><h2>'+complete+' of 30 training days</h2><progress max="30" value="'+complete+'"></progress><p>'+tracks[profile.goal].name+' focus · '+profile.length+' puzzles per session</p>'+(complete===30?'Box complete. Free practice is always open.':played?'Today’s session is complete. Your next session unlocks tomorrow.':'<button id="train">Play training day '+day+' →</button>'):
+    '<small>My 30-day box</small><h2>Find your starting point</h2><button id="resume">Open my starter round →</button>';
+  document.querySelector('.hero').after(section);
+  if(!assessed)section.querySelector('button').onclick=()=>{if(profile.scores.length){stage('baseline');baseline()}else{stage('setup');setup()}};
+  else if(!played&&complete<30)section.querySelector('button').onclick=()=>begin(planIds(day),false,'Training day '+day);
+}
+function launch(){
+  if(profile.stage==='home')home();
+  else if(profile.stage==='summary')summary();
+  else if(profile.stage==='baseline')baseline();
+  else if(profile.stage==='setup')setup();
+  else welcome();
+}
+
+nav.onclick=()=>{if(page==='intro'){stage('home');home()}else if(page==='play'){if(confirm('Leave this unfinished round?'))home()}else if(page==='record')home();else record()};launch();
+</script></body></html>

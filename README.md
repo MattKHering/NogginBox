@@ -64,3 +64,5 @@ Stamp Chain and Pocket Press save each move. Use **Guide first move** to place a
 ## My record
 
 Compare correct answers and round counts for the last seven local calendar dates with the preceding seven. Open **Practice settings** to change your focus or daily session length. **Transfer scorebook** exports completed rounds as versioned JSON. Import merges scores, preserves repeated legacy rounds, and rejects invalid files before saving. Preferences, opening scores, training-day credit and unfinished rounds stay on the original device.
+
+All nine arcade games include **How to play** inside each round. Try the example, retry a move, or replay it before returning to the same scored puzzle. Parcel Route teaches the starting square and compass directions one tap at a time. Tutorial moves stay separate from the scorebook.
